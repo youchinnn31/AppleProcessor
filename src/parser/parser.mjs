@@ -3,6 +3,9 @@
 // https://peggyjs.org/
 
 
+
+  import { IdentifierNode, LiteralNode } from "../ast/expression.js";
+
 class peg$SyntaxError extends SyntaxError {
   constructor(message, expected, found, location) {
     super(message);
@@ -153,14 +156,18 @@ function peg$parse(input, options) {
   const peg$source = options.grammarSource;
 
   const peg$startRuleFunctions = {
-    Number: peg$parseNumber,
+    Identifire: peg$parseIdentifire,
   };
-  let peg$startRuleFunction = peg$parseNumber;
+  let peg$startRuleFunction = peg$parseIdentifire;
 
 
 
-  const peg$e0 = peg$classExpectation([["0", "9"]], false, false, false);
+  const peg$e0 = peg$classExpectation([["a", "z"], ["A", "Z"]], false, false, false);
+  const peg$e1 = peg$classExpectation([["a", "z"], ["A", "Z"], ["0", "9"]], false, false, false);
 
+  function peg$f0(ident) {
+    return IdentifierNode(ident);
+  }
   let peg$currPos = options.peg$currPos | 0;
   let peg$savedPos = peg$currPos;
   const peg$posDetailsCache = [{ line: 1, column: 1 }];
@@ -332,30 +339,48 @@ function peg$parse(input, options) {
     );
   }
 
-  function peg$parseNumber() {
-    let s0, s1, s2;
+  function peg$parseIdentifire() {
+    let s0, s1, s2, s3, s4, s5;
 
     s0 = peg$currPos;
-    s1 = [];
-    for (;;) {
-      s2 = input.charAt(peg$currPos);
-      if ((peg$charCode = s2.charCodeAt(0), (peg$charCode >= 48 && peg$charCode <= 57))) {
-        peg$currPos++;
-      } else {
-        s2 = peg$FAILED;
-        if (peg$silentFails === 0) { peg$fail(peg$e0); }
-      }
-      if (s2 === peg$FAILED) { break; }
-      s1.push(s2);
+    s1 = peg$currPos;
+    s2 = peg$currPos;
+    s3 = input.charAt(peg$currPos);
+    if ((peg$charCode = s3.charCodeAt(0), (peg$charCode >= 97 && peg$charCode <= 122) || (peg$charCode >= 65 && peg$charCode <= 90))) {
+      peg$currPos++;
+    } else {
+      s3 = peg$FAILED;
+      if (peg$silentFails === 0) { peg$fail(peg$e0); }
     }
-    if (s1.length < 1) {
-      s1 = peg$FAILED;
+    if (s3 !== peg$FAILED) {
+      s4 = [];
+      for (;;) {
+        s5 = input.charAt(peg$currPos);
+        if ((peg$charCode = s5.charCodeAt(0), (peg$charCode >= 97 && peg$charCode <= 122) || (peg$charCode >= 65 && peg$charCode <= 90) || (peg$charCode >= 48 && peg$charCode <= 57))) {
+          peg$currPos++;
+        } else {
+          s5 = peg$FAILED;
+          if (peg$silentFails === 0) { peg$fail(peg$e1); }
+        }
+        if (s5 === peg$FAILED) { break; }
+        s4.push(s5);
+      }
+      s3 = [s3, s4];
+      s2 = s3;
+    } else {
+      peg$currPos = s2;
+      s2 = peg$FAILED;
+    }
+    if (s2 !== peg$FAILED) {
+      s1 = input.substring(s1, peg$currPos);
+    } else {
+      s1 = s2;
     }
     if (s1 !== peg$FAILED) {
-      s0 = input.substring(s0, peg$currPos);
-    } else {
-      s0 = s1;
+      peg$savedPos = s0;
+      s1 = peg$f0(s1);
     }
+    s0 = s1;
 
     return s0;
   }
@@ -395,7 +420,7 @@ function peg$parse(input, options) {
 }
 
 const peg$allowedStartRules = [
-  "Number"
+  "Identifire"
 ];
 
 export {

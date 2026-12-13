@@ -1,3 +1,5 @@
 import { parse } from "./parser/parser.mjs";
 
-console.log(parse("111"));
+const ast=parse("AA");
+
+console.log(JSON.stringify(ast,null,2));
