@@ -1,15 +1,25 @@
-import type {Literal,Identifier} from "estree";
+import type {Literal,Identifier,BinaryExpression,BinaryOperator,Expression} from "estree";
 
-export function LiteralNode(value: number): Literal{
+export function literalNode(value: number): Literal{
   return {
     type: "Literal",
     value
   };
 }
 
-export function IdentifierNode(name: string): Identifier{
+export function identifierNode(name: string): Identifier{
   return {
     type: "Identifier",
     name
-  }
+  };
 }
+
+export function binaryExpressionNode(operator: BinaryOperator,left: Expression,right: Expression): BinaryExpression{
+  return {
+    type: "BinaryExpression",
+    operator,
+    left,
+    right
+  };
+}
+

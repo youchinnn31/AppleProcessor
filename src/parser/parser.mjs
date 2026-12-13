@@ -4,7 +4,7 @@
 
 
 
-  import { IdentifierNode, LiteralNode } from "../ast/expression.js";
+  import { IdentifierNode, LiteralNode,BinaryExpressionNode } from "../ast/expression.js";
 
 class peg$SyntaxError extends SyntaxError {
   constructor(message, expected, found, location) {
@@ -156,18 +156,19 @@ function peg$parse(input, options) {
   const peg$source = options.grammarSource;
 
   const peg$startRuleFunctions = {
-    Identifire: peg$parseIdentifire,
+    AdditiveOP: peg$parseAdditiveOP,
   };
-  let peg$startRuleFunction = peg$parseIdentifire;
+  let peg$startRuleFunction = peg$parseAdditiveOP;
+
+  const peg$c0 = "\u{1F34E}\u{1F34F}\u{1F34F}\u{1F34E}";
+  const peg$c1 = "\u{1F34E}\u{1F34F}\u{1F34F}\u{1F34F}";
 
 
+  const peg$e0 = peg$literalExpectation("\u{1F34E}\u{1F34F}\u{1F34F}\u{1F34E}", false);
+  const peg$e1 = peg$literalExpectation("\u{1F34E}\u{1F34F}\u{1F34F}\u{1F34F}", false);
 
-  const peg$e0 = peg$classExpectation([["a", "z"], ["A", "Z"]], false, false, false);
-  const peg$e1 = peg$classExpectation([["a", "z"], ["A", "Z"], ["0", "9"]], false, false, false);
-
-  function peg$f0(ident) {
-    return IdentifierNode(ident);
-  }
+  function peg$f0() {return "+";  }
+  function peg$f1() {return "-";  }
   let peg$currPos = options.peg$currPos | 0;
   let peg$savedPos = peg$currPos;
   const peg$posDetailsCache = [{ line: 1, column: 1 }];
@@ -339,48 +340,37 @@ function peg$parse(input, options) {
     );
   }
 
-  function peg$parseIdentifire() {
-    let s0, s1, s2, s3, s4, s5;
+  function peg$parseAdditiveOP() {
+    let s0, s1;
 
     s0 = peg$currPos;
-    s1 = peg$currPos;
-    s2 = peg$currPos;
-    s3 = input.charAt(peg$currPos);
-    if ((peg$charCode = s3.charCodeAt(0), (peg$charCode >= 97 && peg$charCode <= 122) || (peg$charCode >= 65 && peg$charCode <= 90))) {
-      peg$currPos++;
+    if (input.substr(peg$currPos, 8) === peg$c0) {
+      s1 = peg$c0;
+      peg$currPos += 8;
     } else {
-      s3 = peg$FAILED;
+      s1 = peg$FAILED;
       if (peg$silentFails === 0) { peg$fail(peg$e0); }
-    }
-    if (s3 !== peg$FAILED) {
-      s4 = [];
-      for (;;) {
-        s5 = input.charAt(peg$currPos);
-        if ((peg$charCode = s5.charCodeAt(0), (peg$charCode >= 97 && peg$charCode <= 122) || (peg$charCode >= 65 && peg$charCode <= 90) || (peg$charCode >= 48 && peg$charCode <= 57))) {
-          peg$currPos++;
-        } else {
-          s5 = peg$FAILED;
-          if (peg$silentFails === 0) { peg$fail(peg$e1); }
-        }
-        if (s5 === peg$FAILED) { break; }
-        s4.push(s5);
-      }
-      s3 = [s3, s4];
-      s2 = s3;
-    } else {
-      peg$currPos = s2;
-      s2 = peg$FAILED;
-    }
-    if (s2 !== peg$FAILED) {
-      s1 = input.substring(s1, peg$currPos);
-    } else {
-      s1 = s2;
     }
     if (s1 !== peg$FAILED) {
       peg$savedPos = s0;
-      s1 = peg$f0(s1);
+      s1 = peg$f0();
     }
     s0 = s1;
+    if (s0 === peg$FAILED) {
+      s0 = peg$currPos;
+      if (input.substr(peg$currPos, 8) === peg$c1) {
+        s1 = peg$c1;
+        peg$currPos += 8;
+      } else {
+        s1 = peg$FAILED;
+        if (peg$silentFails === 0) { peg$fail(peg$e1); }
+      }
+      if (s1 !== peg$FAILED) {
+        peg$savedPos = s0;
+        s1 = peg$f1();
+      }
+      s0 = s1;
+    }
 
     return s0;
   }
@@ -420,7 +410,7 @@ function peg$parse(input, options) {
 }
 
 const peg$allowedStartRules = [
-  "Identifire"
+  "AdditiveOP"
 ];
 
 export {
