@@ -17,6 +17,9 @@
   },
   "homepage": "https://github.com/youchinnn31/AppleProcessor#readme",
   "devDependencies": {
-    "peggy": "^5.1.1"
+    "eslint": "^10.17.0",
+    "peggy": "^5.1.1",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3"
   }
 }
