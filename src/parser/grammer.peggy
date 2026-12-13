@@ -1,10 +1,15 @@
 {{
-  import { identifierNode, literalNode,binaryExpressionNode,variableDeclaratorNode,variableDeclarationNode } from "../ast/expression.js";
+  import { identifierNode, literalNode,binaryExpressionNode,variableDeclaratorNode,variableDeclarationNode,assignmentExpressionNode } from "../ast/expression.js";
 }}
 
 additiveOP="🍎🍏🍏🍎" {return "+";} / "🍎🍏🍏🍏" {return "-";};
 multipleOP="🍏🍎🍎🍎" {return "*";} / "🍏🍎🍎🍏" {return "/";} / "🍏🍎🍏🍎" {return "%";};
 conditionOP="🍏🍎🍏🍏" {return "==";} / "🍏🍏🍎🍎" {return "<=";} / "🍏🍏🍎🍏" {return "<";} / "🍏🍏🍏🍎" {return ">";} / "🍏🍏🍏🍏" {return ">=";};
+assignmentOP="🍎🍏🍎🍏" {return "=";};
+
+assignmentExpression = _ left:additiveExpression _ op:assignmentOP _ right:additiveExpression{
+    return assignmentExpressionNode(op,left,right);
+  };
 
 variableDeclaration = _ "🍎🍎🍎🍎" _ declarator:variableDeclarator _ {
     return variableDeclarationNode(declarator);
