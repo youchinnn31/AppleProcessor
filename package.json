@@ -4,18 +4,18 @@
   "description": "AppleProcessor transpiles an original language into JavaScript.",
   "main": "index.js",
   "scripts": {
-    "fix": "prettier \"**/*.ts\" --write",
-    "lint": "eslint \"**/*.ts\"",
-    "parser": "peggy --format es -o parser.mjs number.peggy",
-    "build-tsc": "tsc tsconfig.json",
-    "build": "npm run lint & npm run parser & npm run build tsc"
+    "fix": "prettier \"src/*.ts\" --write",
+    "lint": "eslint \"src/*.ts\"",
+    "parser": "peggy --format es -o src/parser/parser.mjs src/parser/grammer.peggy",
+    "build-tsc": "tsc -p tsconfig.json",
+    "build": "npm run lint && npm run parser && npm run build-tsc"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/youchinnn31/AppleProcessor.git"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/youchinnn31/AppleProcessor/issues"
   },
