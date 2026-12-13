@@ -1,0 +1,22 @@
+{
+  "name": "appleprocessor",
+  "version": "1.0.0",
+  "description": "AppleProcessor transpiles an original language into JavaScript.",
+  "main": "index.js",
+  "scripts": {
+    "parser": "peggy --format es -o parser.mjs number.peggy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/youchinnn31/AppleProcessor.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/youchinnn31/AppleProcessor/issues"
+  },
+  "homepage": "https://github.com/youchinnn31/AppleProcessor#readme",
+  "devDependencies": {
+    "peggy": "^5.1.1"
+  }
+}
