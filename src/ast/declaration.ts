@@ -1,16 +1,16 @@
-import {ValiableDeclaration,ValiableDeclarator,Pattern,Expression} from "estree";
+import type {VariableDeclaration,VariableDeclarator,Pattern,Expression} from "estree";
 
-export function valiableDeclarationNode(declarations: ValiableDeclarator[]): ValiableDeclaration{
+export function variableDeclarationNode(declarations: VariableDeclarator[]): VariableDeclaration{
   return {
-    type: "ValiableDeclaration",
+    type: "VariableDeclaration",
     declarations,
     kind: "var"
   };
 };
 
-export function valiableDeclaratorNode(id: Pattern,init: Expression): ValiableDeclarator{
+export function variableDeclaratorNode(id: Pattern,init: Expression): VariableDeclarator{
   return {
-    type: "ValiableDeclarator",
+    type: "VariableDeclarator",
     id,
     init
   };

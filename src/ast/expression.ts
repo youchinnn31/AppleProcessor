@@ -1,6 +1,6 @@
-import type {Literal,Identifier,BinaryExpression,BinaryOperator,Expression,AssignmentExpression,AssignmentOperator,Pattern} from "estree";
+import type {Literal,Identifier,BinaryExpression,BinaryOperator,Expression,AssignmentExpression,AssignmentOperator,Pattern,MemberExpression} from "estree";
 
-export function literalNode(value: number): Literal{
+export function literalNode(value: number|string): Literal{
   return {
     type: "Literal",
     value
@@ -23,7 +23,7 @@ export function binaryExpressionNode(operator: BinaryOperator,left: Expression,r
   };
 };
 
-export function assignmentExpressionNode(operator: AssignmentOperator,left: Pattern|Expression,right: Expression): AssignmentExpression{
+export function assignmentExpressionNode(operator: AssignmentOperator,left: Pattern|MemberExpression,right: Expression): AssignmentExpression{
   return {
     type: "AssignmentExpression",
     operator,
