@@ -1,8 +1,8 @@
 {{
-  import {programNode} from "../../dist/ast/program.js";
-  import { identifierNode, literalNode,binaryExpressionNode,assignmentExpressionNode } from "../../dist/ast/expression.js";
-  import {ifStatementNode,blockStatementNode,expressionStatementNode,whileStatementNode,directiveNode} from "../../dist/ast/statement.js";
-  import {variableDeclarationNode,variableDeclaratorNode} from "../../dist/ast/declaration.js";
+  import {programNode} from "../ast/program.js";
+  import { identifierNode, literalNode,binaryExpressionNode,assignmentExpressionNode } from "../ast/expression.js";
+  import {ifStatementNode,blockStatementNode,expressionStatementNode,whileStatementNode,directiveNode} from "../ast/statement.js";
+  import {variableDeclarationNode,variableDeclaratorNode} from "../ast/declaration.js";
 }}
 
 start = program;
@@ -28,11 +28,11 @@ printExpression = _ "🍎🍎🍎🍏" "(" _ expr:conditionExpression _ ")" _ {
       };
   };
 
-program = _ body:(directive/whileStatement/ifStatement/blockStatement/expressionStatement)* _ {
+program = _ body:(directive/variableDeclaration/whileStatement/ifStatement/blockStatement/expressionStatement)* _ {
     return programNode(body);
   };
 
-directive = _ '"' dire:$([a-zA-Z][ a-zA-Z]*) '"' ";" _ {
+directive = _ '"' dire:$([^"\r\n]+) '"' ";" _ {
     return directiveNode(literalNode(dire),dire);
   };
 
@@ -40,11 +40,11 @@ whileStatement = _ "🍎🍎🍏🍎" _ "(" _ test:conditionExpression _ ")" _ b
     return whileStatementNode(test,body);
   };
 
-ifStatement = _ "🍎🍎🍏🍏" _ "(" _ test:conditionExpression _ ")" _ consequent:(ifStatement/blockStatement/expressionStatement/whileStatement) _ alternate:("else" _ body:(whileStatement/ifStatement/blockStatement/expressionStatement){return body;})? _ {
+ifStatement = _ "🍎🍎🍏🍏" _ "(" _ test:conditionExpression _ ")" _ consequent:(ifStatement/blockStatement/expressionStatement/whileStatement) _ alternate:("🍎🍏🍎🍎" _ body:(whileStatement/ifStatement/blockStatement/expressionStatement){return body;})? _ {
     return ifStatementNode(test,consequent,alternate);
   };
 
-blockStatement = "{" _ (body:expressionStatement)+ _ "}" _ {
+blockStatement = "{" _ body:(expressionStatement/ifStatement/whileStatement)+ _ "}" _ {
     return blockStatementNode(body);
   };
 
@@ -56,8 +56,8 @@ assignmentExpression = _ left:conditionExpression _ op:assignmentOP _ right:cond
     return assignmentExpressionNode(op,left,right);
   };
 
-variableDeclaration = _ "🍎🍎🍎🍎" _ declarator:variableDeclarator _ {
-    return variableDeclarationNode(declarator);
+variableDeclaration = _ "🍎🍎🍎🍎" _ declarator:variableDeclarator _ ";" _ {
+    return variableDeclarationNode([declarator]);
   };
 
 variableDeclarator= _ id:identifire _ init:("🍎🍏🍎🍏" _ value:conditionExpression _ {
@@ -94,7 +94,7 @@ identifire = ident:$([a-zA-Z][a-zA-Z0-9]*) {
   return identifierNode(ident);
 };
 
-literal = value:(num:$[0-9]+{return Number(num);} / [a-zA-Z][ a-zA-Z]+) {
+literal = value:(num:$[0-9]+{return Number(num);} / '"'_ str:$[^"\r\n]* _ '"' {return str}) {
   return literalNode(value);
 };
 

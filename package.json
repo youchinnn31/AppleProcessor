@@ -9,7 +9,8 @@
     "parser": "peggy --format es -o src/parser/parser.mjs src/parser/grammer.peggy",
     "build-tsc": "tsc -p tsconfig.json",
     "build": "npm run lint && npm run parser && npm run build-tsc",
-    "dev": "node dist/index.js"
+    "dev": "node dist/index.js",
+    "clean": "rm -r dist/"
   },
   "repository": {
     "type": "git",
@@ -25,6 +26,7 @@
     "@eslint/js": "^10.0.1",
     "@types/estree": "^1.0.11",
     "@types/node": "^26.6.12",
+    "astring": "^1.9.0",
     "eslint": "^10.17.0",
     "peggy": "^5.1.1",
     "prettier": "^3.10.2",
